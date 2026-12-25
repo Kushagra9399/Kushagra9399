@@ -48,7 +48,7 @@ flowchart LR
     A[Intent] --> B[Product search] --> C[Cart] --> D{Buyer approves?} -->|yes| E[Order] --> F[Verify signature]
 ```
 
-[Semantic variant (pgvector)](https://github.com/Kushagra9399/AI-Commerce-Agent) · [Live-search variant (SerpAPI, with Pratik Patil)](https://github.com/Kushagra9399/Agentic-E-Commerce)
+[Semantic variant (pgvector)](https://github.com/Kushagra9399/AI-Commerce-Agent) · [Live-search variant (SerpAPI)](https://github.com/Kushagra9399/Agentic-E-Commerce)
 
 </details>
 
@@ -56,7 +56,7 @@ flowchart LR
 <summary>🔍 <b>MindGrade and RPL</b> · engineering</summary>
 
 - **MindGrade:** `bounded concurrency` `model fallback` `exponential backoff` · [FastAPI + PostgreSQL + Bedrock version](https://github.com/Kushagra9399/MindGrade_Final)
-- **RPL (with Pratik Patil):** `service worker` `IndexedDB` `job polling` `human-in-the-loop`
+- **RPL:** `service worker` `IndexedDB` `job polling` `human-in-the-loop`
 
 </details>
 
@@ -81,8 +81,6 @@ flowchart LR
 |:---:|:---:|:---:|:---:|
 | **5.8 → 1.8 GB** | **1 s → 10 ms** | **3–4 s → 800 ms** | **~96% accuracy** |
 | async multi-worker | 50 MB LRU | DB replication | 600+ standards |
-
-<sub>Separate internship optimizations; accuracy as reported.</sub>
 
 </div>
 
