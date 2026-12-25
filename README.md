@@ -1,124 +1,137 @@
-<img src="./assets/header.svg" width="100%" alt="Kushagra Prajapat: AI Systems and Backend Engineer. Build systems, not just demos." />
+<img src="./assets/header.svg" width="100%" alt="Kushagra Prajapat: AI Systems and Backend Engineer"/>
 
-[Portfolio](https://kushagra-prajapat-portfolio.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/kushagra-prajapat-93107b271/) · [Email](mailto:kushagraprajapat9399@gmail.com) · Pune, India
+<div align="center">
 
-## About
+<a href="https://kushagra-prajapat-portfolio.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=netlify&logoColor=22d3ee" alt="Portfolio"/></a>
+<a href="https://www.linkedin.com/in/kushagra-prajapat-93107b271/"><img src="https://img.shields.io/badge/LinkedIn-0d1117?style=for-the-badge" alt="LinkedIn"/></a>
+<a href="mailto:kushagraprajapat9399@gmail.com"><img src="https://img.shields.io/badge/Email-0d1117?style=for-the-badge&logo=gmail&logoColor=22d3ee" alt="Email"/></a>
+<a href="https://leetcode.com/u/Kushagra_Prajapat/"><img src="https://img.shields.io/badge/LeetCode-0d1117?style=for-the-badge&logo=leetcode&logoColor=22d3ee" alt="LeetCode"/></a>
 
-I build AI-powered backend systems in Python: agents that act through validated tools, pipelines that process documents concurrently, and the caching and memory work that makes them affordable to run.
+**GenAI Intern @ Parallel Minds** · **IIIT Pune IT ’27** · **CGPA 8.56** · **Pune, India**
 
-I’m a GenAI Intern at Parallel Minds and a B.E. Information Technology student at IIIT Pune (2023–2027, CGPA 8.56/10).
+`Agentic AI` `RAG` `Multi-Agent Systems` `LLM Optimization` `FastAPI` `AsyncIO` `Distributed Processing`
 
-```python
-class KushagraPrajapat:
-    role    = "AI Systems & Backend Engineer"
-    builds  = ["agentic systems", "retrieval pipelines", "async backends"]
-    cares   = ["architecture", "latency", "memory", "LLM cost"]
-    open_to = ["AI Engineer", "GenAI Engineer",
-               "Backend Engineer", "AI Software Engineer"]
-    motto   = "Build systems, not just demos."
-```
+[🚀 Projects](#-projects) · [⚡ Impact](#-impact) · [🧰 Stack](#-stack) · [💼 Experience](#-experience) · [🏆 Achievements](#-achievements) · [📈 Activity](#-activity)
 
-## Featured Engineering
+</div>
 
-### 01 · [Privacy-First Browser AI Agent](https://github.com/Kushagra9399/Privacy_Browser_Extension)
+## 🚀 Projects
 
-A Chrome extension and FastAPI service that runs multi-step browser tasks, with privacy processing done in the browser before the reasoning model sees the page.
+<table>
+<tr>
+<td width="50%"><a href="https://github.com/Kushagra9399/Privacy_Browser_Extension"><img src="./assets/p1.svg" width="100%" alt="Privacy Browser Agent: local PII redaction and verified browser actions"/></a></td>
+<td width="50%"><a href="https://github.com/Kushagra9399/AI-Commerce-Agent"><img src="./assets/p2.svg" width="100%" alt="Agentic Commerce: semantic search to approved checkout"/></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://github.com/Kushagra9399/MindGrade_AI"><img src="./assets/p3.svg" width="100%" alt="MindGrade AI: LLM assessment and feedback"/></a></td>
+<td width="50%"><a href="https://github.com/Kushagra9399/AI_Learning"><img src="./assets/p4.svg" width="100%" alt="RPL Skill Assessment: offline evidence capture and assessor sign-off"/></a></td>
+</tr>
+</table>
+
+<details>
+<summary>🔍 <b>Privacy Browser Agent</b> · architecture</summary>
 
 ```mermaid
 flowchart LR
-    A[Observe page] --> B[Detect and redact<br/>in the browser]
-    B --> C[Reason<br/>FastAPI + Groq]
-    C --> D[Validate target]
-    D --> E[Execute action]
-    E --> A
+    A[Observe page] --> B[Redact locally] --> C[Reason: FastAPI + Groq] --> D[Validate target] --> E[Execute] --> A
 ```
 
-- Local PII detection (ONNX NER plus DOM and pattern rules) and face detection (YuNet)
-- ONNX Runtime Web on WebGPU, with WASM fallback
-- Session-scoped state, stable element references, and checks for stale targets and stalled progress
+`ONNX NER` `YuNet face detection` `WebGPU → WASM fallback` `stale-target checks`
 
-`JavaScript` `Python` `FastAPI` `ONNX` `WebGPU/WASM`
+</details>
 
-### 02 · [Agentic Commerce](https://github.com/Kushagra9399/AI-Commerce-Agent)
+<details>
+<summary>🔍 <b>Agentic Commerce</b> · guardrails</summary>
 
-A conversational shopping agent that goes from product discovery to checkout, built in two variants.
+```mermaid
+flowchart LR
+    A[Intent] --> B[Product search] --> C[Cart] --> D{Buyer approves?} -->|yes| E[Order] --> F[Verify signature]
+```
 
-- **Semantic catalogue:** [sentence-transformer embeddings searched with pgvector](https://github.com/Kushagra9399/AI-Commerce-Agent)
-- **Live catalogue:** [Groq tool calling over SerpAPI results with a 24-hour cache](https://github.com/Kushagra9399/Agentic-E-Commerce), built with Pratik Patil
-- **Guardrails:** orders require explicit buyer approval, which resets when the cart changes; Razorpay signatures are verified server-side
+[Semantic variant (pgvector)](https://github.com/Kushagra9399/AI-Commerce-Agent) · [Live-search variant (SerpAPI, with Pratik Patil)](https://github.com/Kushagra9399/Agentic-E-Commerce)
 
-`Python` `FastAPI` `PostgreSQL` `pgvector` `Groq` `React`
+</details>
 
-### 03 · [MindGrade AI](https://github.com/Kushagra9399/MindGrade_AI)
+<details>
+<summary>🔍 <b>MindGrade and RPL</b> · engineering</summary>
 
-Generates assessments, evaluates typed or image answers, and produces diagnostic learning reports.
+- **MindGrade:** `bounded concurrency` `model fallback` `exponential backoff` · [FastAPI + PostgreSQL + Bedrock version](https://github.com/Kushagra9399/MindGrade_Final)
+- **RPL (with Pratik Patil):** `service worker` `IndexedDB` `job polling` `human-in-the-loop`
 
-Two implementations: the current TypeScript version on Gemini, and a [FastAPI + PostgreSQL version on AWS Bedrock](https://github.com/Kushagra9399/MindGrade_Final) with JWT auth, Alembic migrations, Docker setup and a pytest suite.
+</details>
 
-- Batched LLM calls with bounded concurrency and staggered workers
-- Primary/fallback model routing with cooldown, exponential backoff and jitter
+<details>
+<summary>🧪 <b>More builds</b></summary>
 
-`TypeScript` `Express` `React` `Gemini` `FastAPI` `PostgreSQL` `AWS Bedrock`
-
-### 04 · [RPL Skill Assessment](https://github.com/Kushagra9399/AI_Learning)
-
-AI-assisted Recognition of Prior Learning for an electrician qualification, with a human assessor making the final decision. Built with Pratik Patil.
-
-- Offline assessment and evidence capture using IndexedDB and a service worker
-- Asynchronous jobs with status polling, persisted in SQLite
-- Competency mapping, practical rubrics and assessor override
-
-`Python` `FastAPI` `SQLite` `TypeScript`
-
-**In progress:** [VoxBridge](https://github.com/Kushagra9399/VoxBridge), a desktop audio translation system. The Linux audio capture and voice activity segmentation layers are in the repository; speech recognition, translation and voice synthesis are planned.
-
-## More Systems
-
-| Project | What it does | Built with |
-|---|---|---|
-| [NumPy Next-Word Predictor](https://github.com/Kushagra9399/Neural-Network-Learning) | Neural network with hand-derived backpropagation, no deep learning framework | NumPy |
-| [Court Judgement Assistant](https://github.com/Kushagra9399/Court_Judgement) | Processes case PDFs with chunked embedding retrieval, plus a verification screen | FastAPI, ChromaDB, sentence-transformers |
-| [Multimodal AI Assistant](https://github.com/Kushagra9399/DataSmith_AI) | Detects intent across text, images, PDFs, audio and YouTube links, asking follow-ups when unclear | FastAPI, Groq |
-| [AtomQuest](https://github.com/Kushagra9399/Goal_management) | Goal-setting and appraisal portal with JWT auth, audit records and exports | FastAPI, SQLAlchemy, React |
-
-## How I Engineer
-
-- **Validate before acting.** Model output is a proposal: check the target, require approval, verify the signature.
-- **Bound the resources.** Concurrency limits, size-capped caches and backoff instead of unbounded fan-out.
-- **Keep people in control.** Consequential decisions stay with the buyer or the assessor.
-
-## Engineering Impact
-
-Results from separate, project-specific work during internships. They are not universal benchmarks.
-
-| Area | Change | Outcome |
-|---|---|---|
-| Backend execution | Async multi-worker processing | Memory 5.8 GB → 1.8 GB |
-| Search caching | 50 MB LRU cache | Cache-hit latency 1 s → 10 ms |
-| Data access | Scheduled database replication | Query latency 3–4 s → ~800 ms |
-| Document matching | Comparison against 600+ raw-material standards | ~96% reported accuracy |
-
-## Technical Stack
-
-| Domain | Tools |
+| Project | Keywords |
 |---|---|
-| **Languages** | Python, JavaScript/TypeScript, SQL, Java, C++ |
-| **Backend** | FastAPI, REST APIs, AsyncIO, multithreading, webhooks |
-| **AI** | Agentic workflows, tool calling, RAG, LangGraph, ONNX, Gemini, Groq, AWS Bedrock |
-| **Data** | PostgreSQL, pgvector, ChromaDB, MySQL, SQLite, DuckDB |
-| **Infrastructure** | Vertex AI, Amazon SQS, Docker, Linux, Git |
+| 🧠 [NumPy Next-Word Predictor](https://github.com/Kushagra9399/Neural-Network-Learning) | backpropagation from scratch |
+| ⚖️ [Court Judgement Assistant](https://github.com/Kushagra9399/Court_Judgement) | ChromaDB, embeddings, PDF retrieval |
+| 🤖 [Multimodal AI Assistant](https://github.com/Kushagra9399/DataSmith_AI) | intent detection, OCR, audio, Groq |
+| 🎯 [AtomQuest](https://github.com/Kushagra9399/Goal_management) | FastAPI, JWT, audit trail, React |
+| 🎙️ [VoxBridge](https://github.com/Kushagra9399/VoxBridge) · *in progress* | Linux audio capture, voice activity detection |
 
-## Experience
+</details>
 
-**GenAI Intern · Parallel Minds** · June 2026 – Present
-Document intelligence and supplier-specification comparison, asynchronous processing, Gemini on Vertex AI, Amazon SQS, and latency, memory and LLM-cost optimization.
+## ⚡ Impact
 
-**AI/ML Intern · Hanker Analytics** · January – June 2026
-Python and FastAPI services, SQL data workflows, result caching that cut processing cost from $8–10 to $4–5 per run, and unit test coverage raised from 90% to 98%.
+<div align="center">
 
-## Credentials
+| 🧠 Memory | ⚡ Cache hit | 🗄️ Query | 📄 Matching |
+|:---:|:---:|:---:|:---:|
+| **5.8 → 1.8 GB** | **1 s → 10 ms** | **3–4 s → 800 ms** | **~96% accuracy** |
+| async multi-worker | 50 MB LRU | DB replication | 600+ standards |
 
-- **Certifications:** Google Cloud Professional Data Engineer · Oracle Cloud Infrastructure 2025 Generative AI and Data Science · Cisco Python Essentials 1 & 2 · Anthropic Introduction to MCP
-- **Competitions:** AgentX Hackathon Winner · 3× Unstop Winner · Kaggle Top 200, Road Accident Risk Prediction
-- **Problem solving:** [650+ LeetCode problems](https://leetcode.com/u/Kushagra_Prajapat/)
-- **Scholarship:** Reliance Foundation Scholar, 2023
+<sub>Separate internship optimizations; accuracy as reported.</sub>
+
+</div>
+
+## 🧰 Stack
+
+| Area | Tools |
+|---|---|
+| **Languages** | <img src="https://skillicons.dev/icons?i=py,js,ts,java,cpp&theme=dark" alt="py, js, ts, java, cpp"/> |
+| **Backend** | <img src="https://skillicons.dev/icons?i=fastapi,react,express,postman&theme=dark" alt="fastapi, react, express, postman"/> |
+| **Data** | <img src="https://skillicons.dev/icons?i=postgres,mysql,sqlite&theme=dark" alt="postgres, mysql, sqlite"/> <br/> `pgvector` `ChromaDB` `DuckDB` |
+| **Cloud & Tools** | <img src="https://skillicons.dev/icons?i=aws,gcp,docker,linux,git,github&theme=dark" alt="aws, gcp, docker, linux, git, github"/> |
+| **AI** | `LangGraph` `LangChain` `RAG` `MCP` `ONNX` `Vertex AI` `Gemini` `Groq` `Bedrock` |
+
+## 💼 Experience
+
+**🟢 GenAI Intern · Parallel Minds** · Jun 2026 – Present
+`document intelligence` `Vertex AI` `Amazon SQS` `webhooks` `LLM cost optimization`
+
+**🔵 AI/ML Intern · Hanker Analytics** · Jan – Jun 2026
+`FastAPI` `SQL` `result caching: $8–10 → $4–5 per run` `test coverage: 90% → 98%`
+
+## 🏆 Achievements
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/AgentX_Hackathon_Winner-0d1117?style=for-the-badge&logo=devpost&logoColor=22d3ee" alt="AgentX Hackathon Winner"/>
+<img src="https://img.shields.io/badge/3x_Unstop_Winner-0d1117?style=for-the-badge" alt="3x Unstop Winner"/>
+<img src="https://img.shields.io/badge/FinTech_Olympiad_National_Finalist:_Top_70_of_70,000-0d1117?style=for-the-badge" alt="FinTech Olympiad National Finalist: Top 70 of 70,000"/>
+<img src="https://img.shields.io/badge/Kaggle_Top_200:_Road_Accident_Risk-0d1117?style=for-the-badge&logo=kaggle&logoColor=22d3ee" alt="Kaggle Top 200: Road Accident Risk"/>
+<a href="https://leetcode.com/u/Kushagra_Prajapat/"><img src="https://img.shields.io/badge/LeetCode_650+_solved,_max_rating_1618-0d1117?style=for-the-badge&logo=leetcode&logoColor=22d3ee" alt="LeetCode 650+ solved, max rating 1618"/></a>
+<img src="https://img.shields.io/badge/Reliance_Foundation_Scholar_2023-0d1117?style=for-the-badge" alt="Reliance Foundation Scholar 2023"/>
+
+**📜 Certifications**
+
+<img src="https://img.shields.io/badge/Google_Cloud_Professional_Data_Engineer-0d1117?style=for-the-badge&logo=googlecloud&logoColor=22d3ee" alt="Google Cloud Professional Data Engineer"/>
+<img src="https://img.shields.io/badge/Oracle_Cloud_Generative_AI_Professional-0d1117?style=for-the-badge" alt="Oracle Cloud Generative AI Professional"/>
+<img src="https://img.shields.io/badge/Oracle_Cloud_Data_Science_Professional-0d1117?style=for-the-badge" alt="Oracle Cloud Data Science Professional"/>
+<img src="https://img.shields.io/badge/Anthropic_Introduction_to_MCP-0d1117?style=for-the-badge&logo=anthropic&logoColor=22d3ee" alt="Anthropic Introduction to MCP"/>
+<img src="https://img.shields.io/badge/Cisco_Python_Essentials_1_and_2-0d1117?style=for-the-badge&logo=cisco&logoColor=22d3ee" alt="Cisco Python Essentials 1 and 2"/>
+
+</div>
+
+## 📈 Activity
+
+<div align="center">
+
+<img src="https://streak-stats.demolab.com?user=Kushagra9399&hide_border=true&background=0d1117&ring=22d3ee&fire=22d3ee&currStreakLabel=22d3ee&currStreakNum=f0f6fc&sideNums=f0f6fc&sideLabels=c9d1d9&dates=8b949e" alt="GitHub streak"/>
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Kushagra9399&bg_color=0d1117&color=c9d1d9&line=22d3ee&point=f0f6fc&area=true&area_color=22d3ee&hide_border=true" width="100%" alt="Contribution graph"/>
+
+**Open to AI · GenAI · Backend roles** → [Let’s talk](mailto:kushagraprajapat9399@gmail.com)
+
+</div>
